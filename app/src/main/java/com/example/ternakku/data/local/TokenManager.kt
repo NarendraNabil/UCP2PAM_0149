@@ -29,5 +29,8 @@ class TokenManager(context: Context) {
         prefs.edit().clear().apply()
     }
 
-
+    companion object {
+        private const val KEY_TOKEN = "jwt_token"
+        private const val KEY_USERNAME = "username"
+    }
 }
