@@ -13,4 +13,11 @@ data class UserData(
     val email: String? = null
 )
 
+// Respon dari backend jika Login berhasil: berisi pesan, token JWT, dan data user
+data class LoginResponse(
+    val message: String,
+    val token: String,
+    val user: UserData
+)
+
 
