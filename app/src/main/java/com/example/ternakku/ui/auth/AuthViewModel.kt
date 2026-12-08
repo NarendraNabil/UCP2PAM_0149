@@ -62,4 +62,49 @@ class AuthViewModel(
         }
     }
 
+    fun register(username: String, email: String, password: String) {
+        // Validasi sederhana sesuai aturan di backend (auth.validation.js)
+        when {
+            username.isBlank() || email.isBlank() || password.isBlank() -> {
+                _uiState.value = _uiState.value.copy(errorMessage = "Semua kolom wajib diisi")
+                return
+            }
+            username.length < 3 || username.contains(" ") -> {
+                _uiState.value = _uiState.value.copy(
+                    errorMessage = "Username minimal 3 karakter dan tanpa spasi"
+                )
+                return
+            }
+            password.length < 8 -> {
+                _uiState.value = _uiState.value.copy(errorMessage = "Password minimal 8 karakter")
+                return
+            }
+        }
+
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                errorMessage = null,
+                registerSuccess = false
+            )
+            try {
+                val response = apiService.register(
+                    RegisterRequest(username.trim(), email.trim(), password)
+                )
+                if (response.isSuccessful) {
+                    _uiState.value = _uiState.value.copy(isLoading = false, registerSuccess = true)
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Registrasi gagal. Email atau username mungkin sudah dipakai."
+                    )
+                }
+            } catch (_: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = "Gagal terhubung ke server. Pastikan backend sudah berjalan."
+                )
+            }
+        }
+    }
 
