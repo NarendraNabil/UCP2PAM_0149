@@ -1,0 +1,17 @@
+package com.example.ternakku.data.model
+
+import com.google.gson.annotations.SerializedName
+
+// Model utama satu item hewan ternak, sesuai dengan kolom tabel Hewan di database MySQL
+data class Hewan(
+    val id: Int,
+    val nama: String,
+    val jenis: String,
+    // @SerializedName mencocokkan nama key JSON "tanggal_lahir" (snake_case) ke variabel Kotlin "tanggalLahir" (camelCase)
+    @SerializedName("tanggal_lahir")
+    val tanggalLahir: String? = null,
+    val harga: Int,
+    val status: String = "tersedia" // Nilai dari backend: "tersedia" atau "terjual"
+)
+
+
