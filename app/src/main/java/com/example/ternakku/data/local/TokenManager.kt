@@ -1,0 +1,18 @@
+package com.example.ternakku.data.local
+
+import android.content.Context
+
+// Kelas untuk menyimpan sesi login (Token JWT & username) secara lokal di HP menggunakan SharedPreferences
+class TokenManager(context: Context) {
+    // Membuka penyimpanan lokal privat milik aplikasi bernama "ternakku_prefs"
+    private val prefs = context.getSharedPreferences("ternakku_prefs", Context.MODE_PRIVATE)
+
+    // Dipanggil saat Login berhasil untuk menyimpan token JWT dan nama user
+    fun saveSession(token: String, username: String) {
+        prefs.edit()
+            .putString(KEY_TOKEN, token)
+            .putString(KEY_USERNAME, username)
+            .apply() // apply() menyimpan data di background agar tidak membuat UI macet
+    }
+
+}
