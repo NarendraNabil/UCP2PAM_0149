@@ -14,4 +14,14 @@ data class Hewan(
     val status: String = "tersedia" // Nilai dari backend: "tersedia" atau "terjual"
 )
 
+// Data yang dikirim ke backend saat Tambah (POST) atau Edit (PUT) hewan (tanpa id karena id diatur backend)
+data class HewanRequest(
+    val nama: String,
+    val jenis: String,
+    @SerializedName("tanggal_lahir")
+    val tanggalLahir: String? = null,
+    val harga: Int,
+    val status: String = "tersedia"
+)
+
 
