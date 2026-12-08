@@ -15,4 +15,8 @@ class TokenManager(context: Context) {
             .apply() // apply() menyimpan data di background agar tidak membuat UI macet
     }
 
+    // Mengambil token JWT yang tersimpan (akan disisipkan ke Header Authorization oleh Retrofit)
+    fun getToken(): String? = prefs.getString(KEY_TOKEN, null)
+
+
 }
