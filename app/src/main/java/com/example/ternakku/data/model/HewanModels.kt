@@ -24,4 +24,11 @@ data class HewanRequest(
     val status: String = "tersedia"
 )
 
+// Respon backend saat mengambil daftar semua hewan (GET /hewan)
+data class HewanListResponse(
+    val success: Boolean,
+    val message: String,
+    val data: List<Hewan> = emptyList()
+)
+
 
