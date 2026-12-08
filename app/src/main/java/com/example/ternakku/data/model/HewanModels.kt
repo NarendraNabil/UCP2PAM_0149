@@ -31,4 +31,15 @@ data class HewanListResponse(
     val data: List<Hewan> = emptyList()
 )
 
+// Respon backend saat mengambil 1 hewan, menambah, atau mengedit hewan
+data class HewanDetailResponse(
+    val success: Boolean,
+    val message: String,
+    val data: Hewan? = null
+)
 
+// Respon sederhana (dipakai saat hapus hewan / DELETE /hewan/:id)
+data class BasicResponse(
+    val success: Boolean = false,
+    val message: String = ""
+)
