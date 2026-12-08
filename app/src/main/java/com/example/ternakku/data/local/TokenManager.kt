@@ -18,5 +18,8 @@ class TokenManager(context: Context) {
     // Mengambil token JWT yang tersimpan (akan disisipkan ke Header Authorization oleh Retrofit)
     fun getToken(): String? = prefs.getString(KEY_TOKEN, null)
 
+    // Mengambil username untuk ditampilkan di sapaan halaman Home
+    fun getUsername(): String = prefs.getString(KEY_USERNAME, "Peternak") ?: "Peternak"
+
 
 }
