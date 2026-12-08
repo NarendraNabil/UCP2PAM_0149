@@ -20,4 +20,11 @@ data class LoginResponse(
     val user: UserData
 )
 
+// Data yang dikirim ke backend saat user mendaftar akun baru (POST /auth/register)
+data class RegisterRequest(
+    val username: String,
+    val email: String,
+    val password: String
+)
+
 
