@@ -41,4 +41,7 @@ fun LoginScreen( // Halaman Login
     viewModel: AuthViewModel,
     onLoginSuccess: () -> Unit,
     onNavigateToRegister: () -> Unit
+) {
+    // Mengamati perubahan state dari AuthViewModel secara real-time
+    val uiState by viewModel.uiState.collectAsState()
 
