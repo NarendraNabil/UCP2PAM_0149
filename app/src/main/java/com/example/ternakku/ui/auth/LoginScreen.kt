@@ -45,3 +45,8 @@ fun LoginScreen( // Halaman Login
     // Mengamati perubahan state dari AuthViewModel secara real-time
     val uiState by viewModel.uiState.collectAsState()
 
+    // State lokal untuk menampung teks yang diketik user di form
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var showPassword by remember { mutableStateOf(false) }
+
