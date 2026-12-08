@@ -108,3 +108,14 @@ class AuthViewModel(
         }
     }
 
+    // Menghapus token JWT lokal dan mengembalikan status ke belum login
+    fun logout() {
+        tokenManager.clearSession()
+        _uiState.value = AuthUiState(isLoggedIn = false)
+    }
+
+    // Membersihkan pesan error / status register saat berpindah halaman
+    fun clearStatus() {
+        _uiState.value = _uiState.value.copy(errorMessage = null, registerSuccess = false)
+    }
+}
