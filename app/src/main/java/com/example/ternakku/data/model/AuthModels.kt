@@ -6,4 +6,11 @@ data class LoginRequest(
     val password: String
 )
 
+// Representasi data user yang dikembalikan oleh backend
+data class UserData(
+    val id: String,
+    val username: String,
+    val email: String? = null
+)
+
 
