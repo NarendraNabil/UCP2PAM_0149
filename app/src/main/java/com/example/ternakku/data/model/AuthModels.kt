@@ -27,4 +27,8 @@ data class RegisterRequest(
     val password: String
 )
 
-
+// Respon dari backend setelah proses Register selesai
+data class RegisterResponse(
+    val message: String,
+    val data: UserData? = null
+)
