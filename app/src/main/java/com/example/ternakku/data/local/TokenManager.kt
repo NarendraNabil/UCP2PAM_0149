@@ -21,5 +21,8 @@ class TokenManager(context: Context) {
     // Mengambil username untuk ditampilkan di sapaan halaman Home
     fun getUsername(): String = prefs.getString(KEY_USERNAME, "Peternak") ?: "Peternak"
 
+    // Mengecek apakah user sudah login (jika token tidak kosong, berarti sudah login)
+    fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
+
 
 }
