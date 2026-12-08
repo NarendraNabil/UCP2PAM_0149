@@ -24,5 +24,10 @@ class TokenManager(context: Context) {
     // Mengecek apakah user sudah login (jika token tidak kosong, berarti sudah login)
     fun isLoggedIn(): Boolean = !getToken().isNullOrBlank()
 
+    // Menghapus semua data sesi saat user menekan tombol Logout
+    fun clearSession() {
+        prefs.edit().clear().apply()
+    }
+
 
 }
