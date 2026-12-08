@@ -4,13 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.data.local.TokenManager
+import com.example.ternakku.data.remote.RetrofitClient
+import com.example.ternakku.ui.auth.AuthViewModel
+import com.example.ternakku.ui.hewan.HewanViewModel
+import com.example.ternakku.ui.navigation.AppNavigation
 import com.example.ternakku.ui.theme.TernakkuTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +19,25 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TernakkuTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                // Inisialisasi penyimpanan Token JWT dan Retrofit API sekali saja (diingat oleh remember)
+                val tokenManager = remember { TokenManager(applicationContext) }
+                val apiService = remember { RetrofitClient.create(tokenManager) }
+
+                // Membuat ViewModel melalui lifecycle-viewmodel-compose agar data aman saat layar diputar
+                val authViewModel: AuthViewModel = viewModel {
+                    AuthViewModel(apiService = apiService, tokenManager = tokenManager)
                 }
+                val hewanViewModel: HewanViewModel = viewModel {
+                    HewanViewModel(apiService = apiService)
+                }
+
+                // Menjalankan sistem navigasi utama aplikasi (Login -> Home -> Detail / Form)
+                AppNavigation(
+                    tokenManager = tokenManager,
+                    authViewModel = authViewModel,
+                    hewanViewModel = hewanViewModel
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TernakkuTheme {
-        Greeting("Android")
     }
 }
